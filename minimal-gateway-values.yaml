@@ -1,0 +1,30 @@
+# Gateway config with chainguard images
+# Uses global proxy settings from istiod configuration
+
+# Service configuration for Kind
+service:
+  type: NodePort
+  ports:
+  - name: status-port
+    port: 15021
+    protocol: TCP
+    targetPort: 15021
+  - name: http2
+    port: 80
+    protocol: TCP
+    targetPort: 80
+    nodePort: 30080
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 443
+    nodePort: 30443
+
+# Resource limits for Kind
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

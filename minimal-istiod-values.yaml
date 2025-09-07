@@ -1,0 +1,13 @@
+# Istio config with chainguard images
+pilot:
+  image: cgr.dev/chainguard-private/istio-pilot
+  tag: latest
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+
+global:
+  proxy:
+    image: cgr.dev/chainguard-private/istio-proxy
+    tag: latest

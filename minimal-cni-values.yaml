@@ -1,0 +1,4 @@
+# CNI config
+cni:
+  image: cgr.dev/chainguard-private/istio-install-cni
+  tag: latest

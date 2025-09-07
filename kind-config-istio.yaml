@@ -1,0 +1,36 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: istio-cluster
+nodes:
+- role: control-plane
+  image: kindest/node:v1.29.0
+  extraPortMappings:
+  # Istio Gateway HTTP traffic
+  - containerPort: 30080
+    hostPort: 80
+    listenAddress: "0.0.0.0"
+  # Istio Gateway HTTPS traffic
+  - containerPort: 30443
+    hostPort: 443
+    listenAddress: "0.0.0.0"
+  # Istio Gateway status port
+  - containerPort: 31400
+    hostPort: 15021
+    listenAddress: "0.0.0.0"
+  kubeadmConfigPatches:
+  - |
+    kind: InitConfiguration
+    nodeRegistration:
+      kubeletExtraArgs:
+        node-labels: "ingress-ready=true"
+- role: worker
+  image: kindest/node:v1.29.0
+- role: worker
+  image: kindest/node:v1.29.0
+networking:
+  # Disable default CNI since we'll use Istio CNI
+  disableDefaultCNI: false
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: "10.96.0.0/16"
+  apiServerAddress: "127.0.0.1"
+  apiServerPort: 6443
